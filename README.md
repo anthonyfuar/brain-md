@@ -1,8 +1,12 @@
-# 🧠 Brain.md
+<div align="center">
+
+<img src="https://emoji.aranja.com/emojis/apple/1f9e0.png" width="120" alt="Brain.md">
+
+# Brain.md
 
 **turn book into brain. no bloat. no vector db. just organized knowledge.**
 
-A Claude Code skill that converts any book (PDF, EPUB, DOCX) into a structured, AI-searchable knowledge base — more efficient than RAG, cheaper than full-context, and zero infrastructure required.
+A Claude Code skill that converts any book (PDF, EPUB, DOCX) into a portable **Agent Skill**<br>for Claude Desktop or Claude Code — no scripts, no vector DB, no dependencies.<br>Just drop the folder and start asking questions.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.8+](https://img.shields.io/badge/Python-3.8+-green.svg)](https://www.python.org/)
@@ -10,6 +14,8 @@ A Claude Code skill that converts any book (PDF, EPUB, DOCX) into a structured, 
 [![Claude Code](https://img.shields.io/badge/Claude_Code-Skill-orange.svg)](https://docs.anthropic.com/en/docs/claude-code)
 
 [Why Brain.md?](#why-brainmd) • [How It Works](#how-it-works) • [Note Anatomy](#anatomy-of-a-note) • [Search Algorithm](#the-search-algorithm) • [Install](#install) • [Usage](#usage) • [Disclaimer](#disclaimer)
+
+</div>
 
 ---
 
@@ -37,13 +43,13 @@ Chunk the book, embed it into a vector database, and use a retrieval model to fi
 
 ### ✅ Option 3: Brain.md
 
-Deconstruct the book into **organized, interconnected knowledge** that Claude can navigate like an expert.
+Deconstruct the book into a **portable Agent Skill** — organized, interconnected knowledge that Claude can navigate like an expert. No scripts, no database, no infrastructure.
 
 - 🟢 **Minimal token usage** — Claude reads only the index + the relevant notes, not the whole book
 - 🟢 **Structured knowledge** — categorized by type (concept, framework, model, principle, technique) and difficulty level (basic → expert)
 - 🟢 **Smart navigation** — hierarchical indexes tell Claude exactly where to look
 - 🟢 **Connected knowledge** — Wikilinks between notes let Claude follow relationships and build complete answers
-- 🟢 **No infrastructure** — no vector DB, no embedding model, no re-ranker. Just files.
+- 🟢 **Zero infrastructure** — the output is a folder. Drop it into your skills directory and it works
 
 ```
 ┌─────────────────────────────────────────────┐
@@ -252,7 +258,7 @@ That's it. No manual dependency installation needed — the pipeline detects and
 
 ## Usage
 
-### Generating a skill from a book
+### Step 1: Generate a skill from a book
 
 Type `/brain` in Claude Code:
 
@@ -261,16 +267,51 @@ Type `/brain` in Claude Code:
 Convert this book: ~/Documents/books/atomic-habits.pdf
 ```
 
-Claude handles everything — conversion, analysis, note extraction, connections, indexing, search protocol, and packaging.
+Claude handles everything — conversion, analysis, note extraction, connections, indexing, search protocol, and packaging. At the end, you get a self-contained skill folder like:
 
-### Using a generated book skill
+```
+atomic_habits/
+├── SKILL.md              ← Claude reads this first
+└── reference/
+    ├── index.md          ← Master navigation
+    ├── concept/          ← Concepts organized by level
+    ├── framework/        ← Frameworks and systems
+    ├── model/            ← Mental models
+    ├── principle/        ← Rules and laws
+    └── technique/        ← Practical methods
+```
 
-Once generated, activate the book skill in Claude Desktop:
+### Step 2: Install the generated skill
+
+The output folder **is the skill**. To use it, just move it into your skills directory:
+
+**For Claude Desktop:**
+```bash
+# Move the generated folder to Claude Desktop's skills directory
+mv atomic_habits/ ~/.claude/skills/book-atomic-habits
+```
+
+**For Claude Code:**
+```bash
+# Global (available in all projects)
+mv atomic_habits/ ~/.claude/skills/book-atomic-habits
+
+# Or project-specific
+mv atomic_habits/ .claude/skills/book-atomic-habits
+```
+
+> **That's it.** No scripts to run, no dependencies to install, no database to configure. The skill is just a folder with Markdown files.
+
+### Step 3: Start asking questions
+
+Once installed, activate the book skill with its trigger:
 
 ```
 /book-atomic-habits
 What are the four laws of behavior change?
 ```
+
+Claude reads the `SKILL.md`, navigates the indexes, finds the relevant notes, follows connections, and gives you a grounded answer — using only ~1,000 tokens instead of the full book.
 
 > **Naming convention:** every generated skill uses `/book-<book-name>` in kebab-case:
 > - `/book-atomic-habits`
