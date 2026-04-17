@@ -1,0 +1,40 @@
+# Temporary workspace
+TMP-brain/
+
+# Claude Code local memory
+CLAUDE.local.md
+.claude/CLAUDE.local.md
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+*.egg
+dist/
+build/
+.venv/
+venv/
+
+# Book files (never commit source material)
+*.pdf
+*.epub
+*.docx
+*.pptx
+*.xlsx
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Agent context (local session memory)
+agent_context.md

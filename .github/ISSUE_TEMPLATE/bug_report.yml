@@ -1,0 +1,74 @@
+name: Bug Report
+description: Report a bug or unexpected behavior
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug! Please fill out the sections below.
+
+  - type: input
+    id: phase
+    attributes:
+      label: Pipeline Phase
+      description: Which phase did the error occur in? (1-7, or N/A)
+      placeholder: "e.g., Phase 3 (Notes)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: A clear description of the bug.
+      placeholder: Describe the unexpected behavior...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What did you expect to happen?
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: How can we reproduce the issue?
+      value: |
+        1. 
+        2. 
+        3. 
+    validations:
+      required: true
+
+  - type: dropdown
+    id: format
+    attributes:
+      label: Input file format
+      options:
+        - PDF (with text)
+        - PDF (scanned / OCR)
+        - EPUB
+        - DOCX
+        - PPTX
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Your system details
+      value: |
+        - OS: 
+        - Python version: 
+        - Claude Code version: 
+        - Model used: 
+    validations:
+      required: true
